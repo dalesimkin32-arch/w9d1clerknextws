@@ -6,6 +6,7 @@ import {
   SignedOut,
   UserButton,
 } from "@clerk/nextjs";
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -31,19 +32,19 @@ export default function RootLayout({ children }) {
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
-          <header className="flex justify-end items-center p-4 gap-4 h-16">
-            <SignedOut>
-              <SignInButton />
-              <SignUpButton>
-                <button className="bg-[#6c47ff] text-white rounded-full font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 cursor-pointer">
-                  Sign Up
-                </button>
-              </SignUpButton>
-            </SignedOut>
+          <nav className="flex w-screen max-h-min gap-10 justify-center mt-8">
+            <h2 className="text-2xl">Okay reads </h2>
             <SignedIn>
               <UserButton />
             </SignedIn>
-          </header>
+            <SignedOut>
+              <SignInButton />
+              <SignUpButton />
+            </SignedOut>
+            {/* link to the person who is signed in's profile */}
+            <Link href="/users">Profile</Link>
+            <Link href="/books">Books</Link>
+          </nav>
           {children}
         </body>
       </html>
